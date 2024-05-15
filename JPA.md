@@ -47,6 +47,10 @@
 ##### ⑸ none
 ###### - 엔티티 클래스 변화에 대한 아무 반응도 하지 않음
 
+#### ⑤ properties.hibernate
+##### ⑴ format_sql : 콘솔 로그에 포맷팅 된 sql문으로 입력
+##### ⑵ highlight_sql : ANSI 문 식별하여 색깔 처리
+##### ⑶ use_sql_comments : SQL 내부에 /* */의 주석을 추가
 
 ***
 
