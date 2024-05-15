@@ -1,5 +1,3 @@
-## JPA
-
 ### 1. Application Setting
 
 
