@@ -1,6 +1,3 @@
-Welcome to the rmfr wiki!
-
-
 + Spring Boot
   + project init
   + Application setting 
