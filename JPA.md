@@ -54,7 +54,7 @@
 
 ***
 
-> 권장사항 (김영한 JPA 강좌)
+> hibernate.ddl-auto 권장 사항 (김영한 JPA 강좌)
 ```
 개발 초기 단계 또는 로컬에서 테스트 : create 또는 update
 테스트 서버 : update 또는 validate
