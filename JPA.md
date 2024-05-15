@@ -47,13 +47,6 @@
 ##### ⑸ none
 ###### - 엔티티 클래스 변화에 대한 아무 반응도 하지 않음
 
-#### ⑤ properties.hibernate
-##### ⑴ format_sql : 콘솔 로그에 포맷팅 된 sql문으로 입력
-##### ⑵ highlight_sql : ANSI 문 식별하여 색깔 처리
-##### ⑶ use_sql_comments : SQL 내부에 /* */의 주석을 추가
-
-***
-
 > hibernate.ddl-auto 권장 사항 (김영한 JPA 강좌)
 ```
 개발 초기 단계 또는 로컬에서 테스트 : create 또는 update
@@ -61,9 +54,12 @@
 스테이징 및 운영 서버 : validate 또는 none
 ```
 
+#### ⑤ properties.hibernate
+##### ⑴ format_sql : 콘솔 로그에 포맷팅 된 sql문으로 입력
+##### ⑵ highlight_sql : ANSI 문 식별하여 색깔 처리
+##### ⑶ use_sql_comments : SQL 내부에 /* */의 주석을 추가
 
-
-
+***
 
 ### 2. Entity Setting
 ##### - com.project.rmfr.entity package에 생성
