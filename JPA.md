@@ -56,3 +56,110 @@
 테스트 서버 : update 또는 validate
 스테이징 및 운영 서버 : validate 또는 none
 ```
+
+
+
+
+
+### 2. Entity Setting
+##### - com.project.rmfr.entity package에 생성
+##### - @Entity, @Table(name="실제 테이블명"), @Getter, @Setter 어노테이션 주입
+```
+@Entity
+@Table(name = "allNoticeContents")
+@Getter
+@Setter
+public class AllNoticeContents {
+```
+
+
+##### - Id 변수 하나 이상 필수, @Id or @EmbeddedId 어노테이션 주입 (-> 해당 변수는 PK가 됨)
+```
+    // Id 사용
+    @Id
+    @GeneratedValue(generator="uuid2") // uuid 형식의 Id 자동 생성
+    @GenericGenerator(name="uuid2", strategy = "uuid2") // uuid 형식의 Id 자동 생성
+    @Column(columnDefinition = "BINARY(16)")// auto-generator를 사용하면 int, float 자료형만 사용 가능, uuid 형식은 binary(16) 사용해야함.
+    private String ancUuid;
+
+    // EmbeddedId 사용
+    @EmbeddedId
+    private ContentHitsCK contentHitsCK;
+```
+
+> ※ EmbeddedId 
+##### - ID 컬럼이 하나 이상일 때 혹은 다양한 엔티티에 같은 컬럼을 Id로 쓰는 경우
+##### - @Embeddable 어노테이션 클래스 생성 후, Id로 쓰일 키 값을 정의
+##### - entity 클래스에서 해당 클래스의 객체로 @EmbeddedId 어노테이션 사용한 변수 정의
+
+```
+@Embeddable
+@Data
+public class ContentHitsCK implements Serializable {
+
+    @ManyToOne(fetch= FetchType.LAZY)
+    @JoinColumn(referencedColumnName = "anbUuid", name="anbUuid")
+    private AllNoticeBoard anbUuid;
+
+    @ManyToOne(fetch= FetchType.LAZY)
+    @JoinColumn(referencedColumnName = "ancUuid", name="ancUuid")
+    private AllNoticeContents ancUuid;
+
+    @ManyToOne(fetch= FetchType.LAZY)
+    @JoinColumn(referencedColumnName = "mId", name="ancHitsId")
+    private Members ancHitsId;
+}
+
+
+@Entity
+@Table(name="ContentHits")
+@Getter
+public class ContentHits {
+
+    @EmbeddedId
+    private ContentHitsCK contentHitsCK;
+
+    @Column(columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", nullable = false)
+    private LocalDateTime ancHitsDate;
+}
+```
+
+##### - Column 정의 방법
+```
+    /*
+     * columnDefinition = 자료형, 길이, Default 등 설정
+     * nullable = null 허용 유무 설정
+     * 각 RDBMS 자료형과 매칭되는 JAVA 자료형으로 변수 선언
+     *
+     */
+
+    @Column(columnDefinition = "VARCHAR(1000)", nullable = false)
+    private String ancTitle;
+
+    @Column(columnDefinition = "LONGTEXT", nullable=false)
+    private Clob ancContents;
+
+    @Column(columnDefinition = "VARCHAR(300)")
+    private String ancKw;
+
+    @Column(columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP", nullable = false)
+    private LocalDateTime ancRegDate;
+```
+
+##### - foriegn key 정의 방법
+```
+    /*
+     * @ManyToOne 
+     *  : entity 와 참조 entity 간의 연관관계 설정 (ManyToOne, OneToMany 등등)
+     *  : 최초 App 기동 시, JPA가 테이블 생성 전에 foriegn key 생성함을 막기 위해 FetchType.LAZY 설정
+     *
+     * @JoinColumn
+     *  : 조인할 컬럼 설정, referenceColumnName = 참조 entity 컬럼명, name = 현재 entity 컬럼명
+     *
+     * 변수의 자료형은 참조할 entity class 객체로 설정
+     */
+
+    @ManyToOne(fetch=FetchType.LAZY)
+    @JoinColumn(referencedColumnName="mId" ,name = "ancCommenterId")
+    private Members ancCommenterId;
+```
