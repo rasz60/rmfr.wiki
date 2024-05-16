@@ -3,8 +3,8 @@
 <details>
 <summary>📑JPA</summary>
 <div markdown=1>
-- 📑[[Application Setting]](https://github.com/rasz60/rmfr/wiki/JPA-v.20240514)
+- 📑<a href="https://github.com/rasz60/rmfr/wiki/JPA-v.20240514"> Application Setting</a>
 <br/>
-- 📑[[Entity Setting]](https://github.com/rasz60/rmfr/wiki/JPA-v.20240514)
+- 📑<a href="https://github.com/rasz60/rmfr/wiki/JPA-v.20240514"> Entity Setting</a>
 </div>
 </details>
