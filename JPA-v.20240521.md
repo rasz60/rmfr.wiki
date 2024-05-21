@@ -79,7 +79,7 @@ public class AllNoticeContents {
     @Id
     @GeneratedValue(generator="uuid2") // uuid 형식의 Id 자동 생성
     @GenericGenerator(name="uuid2", strategy = "uuid2") // uuid 형식의 Id 자동 생성
-    @Column(columnDefinition = "BINARY(16)")// auto-generator를 사용하면 int, float 자료형만 사용 가능, uuid 형식은 binary(16) 사용해야함.
+    @Column(columnDefinition = "VARCHAR(100)")// auto-generator를 사용하면 int, float 자료형만 사용 가능, uuid 형식은 binary(16) 사용해야함.
     private String ancUuid;
 
     // EmbeddedId 사용
@@ -163,3 +163,8 @@ public class ContentHits {
     @JoinColumn(referencedColumnName="mId" ,name = "ancCommenterId")
     private Members ancCommenterId;
 ```
+
+##### - Default 값이 있는 column이 있는 entity는 어노테이션 추가
+###### : column default 값이 정해져 있어도, null로 insert하는 경우 default 값이 아닌 null로 insert 됨
+###### : @DynamicInsert = insert 시 null인 값은 아예 제외하도록 함
+###### : @DynamicUpdate = update 시 null인 값은 아예 제외하도록 함, 추가 예정
